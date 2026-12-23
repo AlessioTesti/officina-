@@ -4,35 +4,307 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Officina</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-color: #eef2f5;
+            color: #1f2933;
+            margin: 0;
+        }
+
+        header {
+            background-color: #0f766e;
+            color: #fff;
+            padding: 18px 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 4px 0 0;
+            color: #ccfbf1;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #0f766e;
+            font-size: 20px;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .row .card {
+            flex: 1;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background-color: #f0fdfa;
+            color: #115e59;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        tr:hover td {
+            background-color: #f9fafb;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            background-color: #e5e7eb;
+        }
+
+        .status.ready {
+            background-color: #bbf7d0;
+        }
+
+        .status.in_progress {
+            background-color: #fde68a;
+        }
+
+        .status.picked_up {
+            background-color: #c7d2fe;
+        }
+
+        .field {
+            margin-bottom: 8px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            color: #52606d;
+        }
+
+        input, select {
+            padding: 6px;
+            border: 1px solid #cbd2d9;
+            border-radius: 4px;
+        }
+
+        .field input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #0f766e;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #115e59;
+        }
+
+        button[type="reset"] {
+            background-color: #9aa5b1;
+        }
+
+        .export {
+            float: right;
+            background-color: #f59e0b;
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        .error {
+            background-color: #fee2e2;
+            border-left: 4px solid #dc2626;
+            color: #991b1b;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 <body>
-<main>
+<header>
     <h1>Officina</h1>
+    <p>Gestione dei veicoli in lavorazione</p>
+</header>
 
-    <h2>Veicoli presenti</h2>
-    <a href="/export">Scarica Excel dei veicoli presenti oggi</a>
-    <table>
-        <tr>
-            <th>targa</th>
-            <th>proprietario</th>
-            <th>telefono</th>
-            <th>stato</th>
-            <th>arrivo</th>
-            <th>inizio lavorazione</th>
-            <th>fine lavorazione</th>
-        </tr>
-        {#for repair in present}
+<main>
+    {#if errorMessage}
+        <div class="error">{errorMessage}</div>
+    {/if}
+
+    <section class="card">
+        <a class="export" href="/export">Scarica Excel di oggi</a>
+        <h2>Veicoli presenti</h2>
+        <table>
             <tr>
-                <td>{repair.vehicle.licensePlate}</td>
-                <td>{repair.vehicle.owner.firstName} {repair.vehicle.owner.lastName}</td>
-                <td>{repair.vehicle.owner.phone}</td>
-                <td>{repair.status}</td>
-                <td>{repair.arrivedAt}</td>
-                <td>{repair.workStartedAt ?: ''}</td>
-                <td>{repair.workEndedAt ?: ''}</td>
+                <th>targa</th>
+                <th>proprietario</th>
+                <th>telefono</th>
+                <th>stato</th>
+                <th>arrivo</th>
+                <th>inizio lavorazione</th>
+                <th>fine lavorazione</th>
+                <th>cambia stato</th>
             </tr>
-        {/for}
-    </table>
+            {#for repair in present}
+                <tr>
+                    <td>{repair.vehicle.licensePlate}</td>
+                    <td>{repair.vehicle.owner.firstName} {repair.vehicle.owner.lastName}</td>
+                    <td>{repair.vehicle.owner.phone}</td>
+                    <td><span class="status {repair.status}">{repair.status}</span></td>
+                    <td>{repair.arrivedAt}</td>
+                    <td>{repair.workStartedAt ?: ''}</td>
+                    <td>{repair.workEndedAt ?: ''}</td>
+                    <td>
+                        <form action="/home/status" method="post">
+                            <input type="hidden" name="licensePlate" value="{repair.vehicle.licensePlate}">
+                            <select name="status" required>
+                                <option value="accepted">accepted</option>
+                                <option value="inspected">inspected</option>
+                                <option value="in_progress">in_progress</option>
+                                <option value="ready">ready</option>
+                                <option value="picked_up">picked_up</option>
+                            </select>
+                            <button type="submit">Cambia</button>
+                        </form>
+                    </td>
+                </tr>
+            {/for}
+        </table>
+    </section>
+
+    <div class="row">
+        <section class="card">
+            <h2>Nuovo veicolo</h2>
+            <form action="/home/add" method="post">
+                <div class="field">
+                    <label for="licensePlate">Targa</label>
+                    <input type="text" name="licensePlate" id="licensePlate" placeholder="AB123CD" required>
+                </div>
+                <div class="field">
+                    <label for="firstName">Nome</label>
+                    <input type="text" name="firstName" id="firstName" required>
+                </div>
+                <div class="field">
+                    <label for="lastName">Cognome</label>
+                    <input type="text" name="lastName" id="lastName" required>
+                </div>
+                <div class="field">
+                    <label for="phone">Telefono</label>
+                    <input type="text" name="phone" id="phone" required>
+                </div>
+                <button type="submit">Registra</button>
+                <button type="reset">Cancella</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Storico di un veicolo</h2>
+            <form action="/home" method="get">
+                <div class="field">
+                    <label for="history">Targa</label>
+                    <input type="text" name="licensePlate" id="history" placeholder="AB123CD" required>
+                </div>
+                <button type="submit">Cerca</button>
+            </form>
+
+            <h2 style="margin-top: 20px;">Veicoli presenti in un giorno</h2>
+            <form action="/home" method="get">
+                <div class="field">
+                    <label for="day">Giorno</label>
+                    <input type="date" name="day" id="day" required>
+                </div>
+                <button type="submit">Cerca</button>
+            </form>
+        </section>
+    </div>
+
+    {#if history}
+        <section class="card">
+            <h2>Storico</h2>
+            <table>
+                <tr>
+                    <th>targa</th>
+                    <th>proprietario</th>
+                    <th>stato</th>
+                    <th>arrivo</th>
+                    <th>inizio lavorazione</th>
+                    <th>fine lavorazione</th>
+                    <th>ritiro</th>
+                </tr>
+                {#for repair in history}
+                    <tr>
+                        <td>{repair.vehicle.licensePlate}</td>
+                        <td>{repair.vehicle.owner.firstName} {repair.vehicle.owner.lastName}</td>
+                        <td><span class="status {repair.status}">{repair.status}</span></td>
+                        <td>{repair.arrivedAt}</td>
+                        <td>{repair.workStartedAt ?: ''}</td>
+                        <td>{repair.workEndedAt ?: ''}</td>
+                        <td>{repair.pickedUpAt ?: ''}</td>
+                    </tr>
+                {/for}
+            </table>
+        </section>
+    {/if}
+
+    {#if byDay}
+        <section class="card">
+            <h2>Veicoli presenti nel giorno scelto</h2>
+            <table>
+                <tr>
+                    <th>targa</th>
+                    <th>proprietario</th>
+                    <th>stato</th>
+                    <th>arrivo</th>
+                    <th>ritiro</th>
+                </tr>
+                {#for repair in byDay}
+                    <tr>
+                        <td>{repair.vehicle.licensePlate}</td>
+                        <td>{repair.vehicle.owner.firstName} {repair.vehicle.owner.lastName}</td>
+                        <td><span class="status {repair.status}">{repair.status}</span></td>
+                        <td>{repair.arrivedAt}</td>
+                        <td>{repair.pickedUpAt ?: ''}</td>
+                    </tr>
+                {/for}
+            </table>
+        </section>
+    {/if}
 </main>
 </body>
 </html>
