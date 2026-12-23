@@ -27,6 +27,20 @@ public class ExcelExportService {
                 cell.setCellValue(header[i]);
             }
 
+            int rowNum = 1;
+            for (Repair r : repairs) {
+                Row row = sheet.createRow(rowNum++);
+                row.createCell(0).setCellValue(r.getVehicle().getLicensePlate());
+                row.createCell(1).setCellValue(r.getVehicle().getOwner().getFirstName());
+                row.createCell(2).setCellValue(r.getVehicle().getOwner().getLastName());
+                row.createCell(3).setCellValue(r.getVehicle().getOwner().getPhone());
+                row.createCell(4).setCellValue(r.getStatus());
+                row.createCell(5).setCellValue(r.getArrivedAt().toString());
+                row.createCell(6).setCellValue((r.getWorkStartedAt() != null) ? r.getWorkStartedAt().toString() : "");
+                row.createCell(7).setCellValue((r.getWorkEndedAt() != null) ? r.getWorkEndedAt().toString() : "");
+                row.createCell(8).setCellValue((r.getPickedUpAt() != null) ? r.getPickedUpAt().toString() : "");
+            }
+
             try (FileOutputStream fileOut = new FileOutputStream(path)) {
                 workbook.write(fileOut);
             }
