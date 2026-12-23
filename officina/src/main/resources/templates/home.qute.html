@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Officina</title>
+</head>
+<body>
+<main>
+    <h1>Officina</h1>
+
+    <h2>Veicoli presenti</h2>
+    <a href="/export">Scarica Excel dei veicoli presenti oggi</a>
+    <table>
+        <tr>
+            <th>targa</th>
+            <th>proprietario</th>
+            <th>telefono</th>
+            <th>stato</th>
+            <th>arrivo</th>
+            <th>inizio lavorazione</th>
+            <th>fine lavorazione</th>
+        </tr>
+        {#for repair in present}
+            <tr>
+                <td>{repair.vehicle.licensePlate}</td>
+                <td>{repair.vehicle.owner.firstName} {repair.vehicle.owner.lastName}</td>
+                <td>{repair.vehicle.owner.phone}</td>
+                <td>{repair.status}</td>
+                <td>{repair.arrivedAt}</td>
+                <td>{repair.workStartedAt ?: ''}</td>
+                <td>{repair.workEndedAt ?: ''}</td>
+            </tr>
+        {/for}
+    </table>
+</main>
+</body>
+</html>
