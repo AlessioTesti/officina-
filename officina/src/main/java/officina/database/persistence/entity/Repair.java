@@ -17,12 +17,16 @@ public class Repair {
     @JoinColumn(name = "vehicle_id")
     private Vehicle vehicle;
 
+    @Column(name = "status", nullable = false)
+    private String status;
+
     @Column(name = "arrived_at", nullable = false)
     private LocalDateTime arrivedAt;
 
-    public Repair(int id, Vehicle vehicle, LocalDateTime arrivedAt) {
+    public Repair(int id, Vehicle vehicle, String status, LocalDateTime arrivedAt) {
         this.id = id;
         this.vehicle = vehicle;
+        this.status = status;
         this.arrivedAt = arrivedAt;
     }
 
@@ -43,6 +47,14 @@ public class Repair {
 
     public void setVehicle(Vehicle vehicle) {
         this.vehicle = vehicle;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public LocalDateTime getArrivedAt() {
