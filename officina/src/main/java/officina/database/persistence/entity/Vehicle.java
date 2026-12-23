@@ -14,11 +14,16 @@ public class Vehicle {
     @Column(name = "license_plate", nullable = false, unique = true)
     private String licensePlate;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "owner_id", nullable = false)
+    private Owner owner;
+
     public Vehicle() {
     }
 
-    public Vehicle(String licensePlate) {
+    public Vehicle(String licensePlate, Owner owner) {
         this.licensePlate = licensePlate;
+        this.owner = owner;
     }
 
     public int getId() {
@@ -31,5 +36,13 @@ public class Vehicle {
 
     public void setLicensePlate(String licensePlate) {
         this.licensePlate = licensePlate;
+    }
+
+    public Owner getOwner() {
+        return owner;
+    }
+
+    public void setOwner(Owner owner) {
+        this.owner = owner;
     }
 }
