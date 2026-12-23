@@ -23,11 +23,23 @@ public class Repair {
     @Column(name = "arrived_at", nullable = false)
     private LocalDateTime arrivedAt;
 
-    public Repair(int id, Vehicle vehicle, String status, LocalDateTime arrivedAt) {
+    @Column(name = "work_started_at")
+    private LocalDateTime workStartedAt;
+
+    @Column(name = "work_ended_at")
+    private LocalDateTime workEndedAt;
+
+    @Column(name = "picked_up_at")
+    private LocalDateTime pickedUpAt;
+
+    public Repair(int id, Vehicle vehicle, String status, LocalDateTime arrivedAt, LocalDateTime workStartedAt, LocalDateTime workEndedAt, LocalDateTime pickedUpAt) {
         this.id = id;
         this.vehicle = vehicle;
         this.status = status;
         this.arrivedAt = arrivedAt;
+        this.workStartedAt = workStartedAt;
+        this.workEndedAt = workEndedAt;
+        this.pickedUpAt = pickedUpAt;
     }
 
     public Repair() {
@@ -63,5 +75,29 @@ public class Repair {
 
     public void setArrivedAt(LocalDateTime arrivedAt) {
         this.arrivedAt = arrivedAt;
+    }
+
+    public LocalDateTime getWorkStartedAt() {
+        return workStartedAt;
+    }
+
+    public void setWorkStartedAt(LocalDateTime workStartedAt) {
+        this.workStartedAt = workStartedAt;
+    }
+
+    public LocalDateTime getWorkEndedAt() {
+        return workEndedAt;
+    }
+
+    public void setWorkEndedAt(LocalDateTime workEndedAt) {
+        this.workEndedAt = workEndedAt;
+    }
+
+    public LocalDateTime getPickedUpAt() {
+        return pickedUpAt;
+    }
+
+    public void setPickedUpAt(LocalDateTime pickedUpAt) {
+        this.pickedUpAt = pickedUpAt;
     }
 }
