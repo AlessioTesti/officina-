@@ -2,6 +2,7 @@ package officina.database.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import officina.database.persistence.entity.Owner;
+import officina.database.persistence.entity.Vehicle;
 import officina.database.persistence.repository.OwnerRepository;
 import officina.database.persistence.repository.RepairRepository;
 import officina.database.persistence.repository.VehicleRepository;
@@ -35,6 +36,21 @@ public class AddRepairService {
         owner.setPhone(phone);
         ownerRepository.persist(owner);
         return owner;
+    }
+
+    private Vehicle findOrCreateVehicle(String licensePlate, Owner owner) {
+        Optional<Vehicle> optionalVehicle = vehicleRepository.findByLicensePlate(licensePlate);
+        if (optionalVehicle.isPresent()) {
+            Vehicle vehicle = optionalVehicle.get();
+            vehicle.setOwner(owner);
+            return vehicle;
+        }
+
+        Vehicle vehicle = new Vehicle();
+        vehicle.setLicensePlate(licensePlate);
+        vehicle.setOwner(owner);
+        vehicleRepository.persist(vehicle);
+        return vehicle;
     }
 
     public record AddRepairResult(boolean ok, String errorMessage) {
