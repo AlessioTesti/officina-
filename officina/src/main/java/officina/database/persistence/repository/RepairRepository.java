@@ -22,4 +22,11 @@ public class RepairRepository implements PanacheRepositoryBase<Repair, Integer> 
                 "licensePlate", licensePlate
         )).firstResultOptional();
     }
+
+    public List<Repair> findByLicensePlate(String licensePlate) {
+        String query = "SELECT r FROM Repair r WHERE r.vehicle.licensePlate = :licensePlate ORDER BY r.arrivedAt";
+        return find(query, Map.of(
+                "licensePlate", licensePlate
+        )).list();
+    }
 }
