@@ -20,17 +20,22 @@ public class Owner {
     @Column(name = "phone", nullable = false)
     private String phone;
 
-    public Owner() {
-    }
-
-    public Owner(String firstName, String lastName, String phone) {
+    public Owner(int id, String firstName, String lastName, String phone) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
     }
 
+    public Owner() {
+    }
+
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getFirstName() {

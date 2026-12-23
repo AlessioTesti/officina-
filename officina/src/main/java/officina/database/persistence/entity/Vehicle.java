@@ -18,16 +18,21 @@ public class Vehicle {
     @JoinColumn(name = "owner_id", nullable = false)
     private Owner owner;
 
-    public Vehicle() {
-    }
-
-    public Vehicle(String licensePlate, Owner owner) {
+    public Vehicle(int id, String licensePlate, Owner owner) {
+        this.id = id;
         this.licensePlate = licensePlate;
         this.owner = owner;
     }
 
+    public Vehicle() {
+    }
+
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getLicensePlate() {
